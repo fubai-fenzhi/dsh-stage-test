@@ -1,0 +1,22 @@
+{
+  "name": "dsh-stage-test",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Test package used to verify npm Trusted Publisher staged-only enforcement and direct-publish behavior.",
+  "license": "MIT",
+  "author": "fubai-fenzhi",
+  "homepage": "https://github.com/fubai-fenzhi/dsh-stage-test#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fubai-fenzhi/dsh-stage-test.git"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
