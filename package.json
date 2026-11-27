@@ -5,6 +5,15 @@
   "description": "Test package used to verify npm Trusted Publisher staged-only enforcement and direct-publish behavior.",
   "license": "MIT",
   "author": "fubai-fenzhi",
+  "keywords": [
+    "dsh-plugin",
+    "test"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "homepage": "https://github.com/fubai-fenzhi/dsh-stage-test#readme",
   "repository": {
     "type": "git",
