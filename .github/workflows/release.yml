@@ -1,0 +1,38 @@
+name: release-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'direct = npm publish, stage = npm stage publish'
+        required: true
+        default: direct
+        type: choice
+        options:
+          - direct
+          - stage
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+      - name: Use the npm CLI with staged publishing
+        run: npm install -g npm@latest
+      - name: Show npm version
+        run: npm --version
+      - name: Publish
+        run: |
+          if [ "${{ inputs.mode }}" = "stage" ]; then
+            npm stage publish --provenance --access public
+          else
+            npm publish --provenance --access public
+          fi
